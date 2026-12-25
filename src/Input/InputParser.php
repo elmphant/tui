@@ -207,6 +207,19 @@ final class InputParser
             return self::parseKittyCsiU($body);
         }
 
+        if (strlen($body) === 2 && $body[0] === '[') {
+            $functionKey = match ($final) {
+                'A' => Key::F1,
+                'B' => Key::F2,
+                'C' => Key::F3,
+                'D' => Key::F4,
+                'E' => Key::F5,
+                default => null,
+            };
+
+            return $functionKey === null ? null : new KeyMsg($functionKey);
+        }
+
         if (preg_match('/^27;(\d+);(\d+)~$/', $body, $modifyOtherKeys) === 1) {
             $codepoint = (int)$modifyOtherKeys[2];
             // xterm's mode 2 adds Shift to a typed character that already carries it.

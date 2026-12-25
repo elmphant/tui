@@ -361,6 +361,16 @@ final class StdinBuffer
 
                     return $sequence;
                 }
+                // The Linux console sends F1 to F5 as "\x1b[[A" to "\x1b[[E".
+                if ($byte === 0x5B && $position === 2) {
+                    if ($length < 4) {
+                        return null;
+                    }
+                    $sequence = substr($this->buffer, 0, 4);
+                    $this->buffer = substr($this->buffer, 4);
+
+                    return $sequence;
+                }
                 $sequence = substr($this->buffer, 0, $position + 1);
                 $this->buffer = substr($this->buffer, $position + 1);
 

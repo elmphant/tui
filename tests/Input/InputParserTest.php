@@ -2158,4 +2158,15 @@ final class InputParserTest extends TestCase
         // put an Escape nobody pressed in front of the reader's next keystroke.
         self::assertNull(InputParser::parseSequence("\x1b[M"), 'a mouse report cut short');
     }
+
+    #[Test]
+    public function theLinuxConsoleSendsF1ToF5WithADoubledBracket(): void
+    {
+        $keys = array_map(
+            static fn (string $final): mixed => InputParser::parseSequence("\x1b[[{$final}")?->key,
+            ['A', 'B', 'C', 'D', 'E'],
+        );
+
+        $this->assertSame([Key::F1, Key::F2, Key::F3, Key::F4, Key::F5], $keys);
+    }
 }

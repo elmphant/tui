@@ -35,6 +35,19 @@ final class StdinBufferTest extends TestCase
     }
 
     #[Test]
+    public function aFunctionKeyOfTheLinuxConsoleIsOneSequence(): void
+    {
+        $sequences = [];
+        $buffer = new StdinBuffer(
+            onSequence: function (string $seq) use (&$sequences) { $sequences[] = $seq; },
+        );
+
+        $buffer->process("\x1b[[A");
+
+        $this->assertSame(["\x1b[[A"], $sequences);
+    }
+
+    #[Test]
     public function aTerminalReplyCutOffByTheTimeoutBecomesNoKeys(): void
     {
         $sequences = [];

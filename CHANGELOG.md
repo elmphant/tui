@@ -37,6 +37,7 @@ Until 1.0, a minor version may break the API. Each break is listed here.
 - A press on the border of a bound `Panel` or the divider of a bound `Split` leaves the keyboard on a bound widget inside it. It moved the keyboard to the first unbound field.
 - `withScrollPadding()` with a very large number no longer hangs a `ListView`, `Table` or `TreeView`. The padding is counted from the height of the view down.
 - A Ctrl or Alt key on a non-Latin keyboard layout matches its Latin binding in a terminal that speaks the kitty keyboard protocol, so Ctrl+C quits on a Russian or Greek layout. It matched nothing.
+- F1 to F5 on the Linux console are read as function keys. Each typed a letter into the focused field.
 
 ## 0.1.0 (2026-11-10)
 
