@@ -108,6 +108,9 @@ final class SpanRenderer
                     $prefix = str_repeat(' ', CharWidth::stringWidth($marker));
                 }
             }
+            if ($prefix === $marker) {
+                $lines[] = new Line([Span::raw($marker)]);
+            }
         }
 
         return $lines;

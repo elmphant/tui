@@ -151,6 +151,21 @@ final class SpanRendererTest extends TestCase
     }
 
     #[Test]
+    public function anEmptyListItemKeepsItsMarker(): void
+    {
+        $lines = SpanRenderer::fromMarkdown("- one\n-\n- three");
+
+        self::assertEquals(
+            [
+                new Line([Span::raw('• '), Span::raw('one')]),
+                new Line([Span::raw('• ')]),
+                new Line([Span::raw('• '), Span::raw('three')]),
+            ],
+            $lines,
+        );
+    }
+
+    #[Test]
     public function anOrderedListCountsFromItsStart(): void
     {
         $lines = SpanRenderer::fromMarkdown("3. three\n4. four");
