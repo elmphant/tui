@@ -36,6 +36,7 @@ Until 1.0, a minor version may break the API. Each break is listed here.
 - Tab walks a bound widget inside a bound `Panel` or `Split` in its place on screen. It came after the unbound fields beside it, so the keyboard could start in the wrong pane.
 - A press on the border of a bound `Panel` or the divider of a bound `Split` leaves the keyboard on a bound widget inside it. It moved the keyboard to the first unbound field.
 - `withScrollPadding()` with a very large number no longer hangs a `ListView`, `Table` or `TreeView`. The padding is counted from the height of the view down.
+- A Ctrl or Alt key on a non-Latin keyboard layout matches its Latin binding in a terminal that speaks the kitty keyboard protocol, so Ctrl+C quits on a Russian or Greek layout. It matched nothing.
 
 ## 0.1.0 (2026-11-10)
 

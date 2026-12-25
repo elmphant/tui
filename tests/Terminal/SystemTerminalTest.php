@@ -769,15 +769,15 @@ final class SystemTerminalTest extends TestCase
     }
 
     #[Test]
-    public function enableKittyProtocolAsksOnlyForEscapeDisambiguation(): void
+    public function enableKittyProtocolAsksForEscapeDisambiguationAndAlternateKeys(): void
     {
         $terminal = new SystemTerminal($this->stdin, $this->stdout);
         $terminal->enableKittyProtocol();
 
         rewind($this->stdout);
-        // Flag 1 alone: asking for event types as well would have the terminal
-        // report a release for every press.
-        self::assertSame("\x1b[>1u", stream_get_contents($this->stdout));
+        // Flags 1 and 4, never 2: asking for event types as well would have the
+        // terminal report a release for every press.
+        self::assertSame("\x1b[>5u", stream_get_contents($this->stdout));
     }
 
     #[Test]

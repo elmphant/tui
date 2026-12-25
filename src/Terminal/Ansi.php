@@ -29,9 +29,9 @@ final class Ansi
     public const QUERY_KITTY_KEYBOARD = "\x1b[?u";
 
     /**
-     * Enable only escape disambiguation; release events and alternate keys are not needed by the parser.
+     * Flags 1 and 4: escape disambiguation and alternate keys. Flag 2 would report a release for every press.
      */
-    public const ENABLE_KITTY_KEYBOARD = "\x1b[>1u";
+    public const ENABLE_KITTY_KEYBOARD = "\x1b[>5u";
     public const DISABLE_KITTY_KEYBOARD = "\x1b[<u";
 
     public const ENABLE_MODIFY_OTHER_KEYS = "\x1b[>4;2m";

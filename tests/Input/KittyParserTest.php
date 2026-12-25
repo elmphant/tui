@@ -35,6 +35,34 @@ final class KittyParserTest extends TestCase
     }
 
     #[Test]
+    public function aCtrlKeyOnANonLatinLayoutIsTheLatinKeyAtItsPlace(): void
+    {
+        $result = InputParser::parseSequence("\x1b[1089::99;5u");
+
+        $this->assertInstanceOf(KeyMsg::class, $result);
+        $this->assertSame('c', $result->key);
+        $this->assertTrue($result->ctrl);
+    }
+
+    #[Test]
+    public function aNonLatinLetterWithoutCtrlOrAltStaysItself(): void
+    {
+        $result = InputParser::parseSequence("\x1b[1089::99;2u");
+
+        $this->assertInstanceOf(KeyMsg::class, $result);
+        $this->assertSame('с', $result->key);
+    }
+
+    #[Test]
+    public function aCtrlKeyOnAnotherLatinLayoutStaysTheKeyThatLayoutTypes(): void
+    {
+        $result = InputParser::parseSequence("\x1b[106::99;5u");
+
+        $this->assertInstanceOf(KeyMsg::class, $result);
+        $this->assertSame('j', $result->key);
+    }
+
+    #[Test]
     public function kittyKeypadEnterMapsToEnter(): void
     {
         $result = InputParser::parseSequence("\x1b[57414u");

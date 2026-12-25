@@ -241,7 +241,8 @@ final class InputParser
         $params = substr($body, 0, -1);
         $parts = explode(';', $params);
 
-        $codepoint = (int)$parts[0];
+        $keyFields = explode(':', $parts[0]);
+        $codepoint = (int)$keyFields[0];
         $modifierAndEvent = $parts[1] ?? '1';
 
         if (self::holdsAModifierWeCannotName($modifierAndEvent)) {
@@ -249,6 +250,11 @@ final class InputParser
         }
 
         [$shift, $alt, $ctrl, $eventType] = self::parseModifiers($modifierAndEvent);
+
+        $baseLayoutKey = (int)($keyFields[2] ?? 0);
+        if (($ctrl || $alt) && $codepoint > 127 && $baseLayoutKey >= 32 && $baseLayoutKey < 127) {
+            $codepoint = $baseLayoutKey;
+        }
 
         $key = match ($codepoint) {
             9 => Key::Tab,
