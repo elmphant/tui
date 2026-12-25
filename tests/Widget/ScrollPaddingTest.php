@@ -39,6 +39,14 @@ final class ScrollPaddingTest extends TestCase
     }
 
     #[Test]
+    public function aListWithAPaddingFarLargerThanItsViewKeepsTheCursorInTheMiddle(): void
+    {
+        $list = ListView::fromStrings(self::labels(20))->withScrollPadding(\PHP_INT_MAX)->withCursor(10);
+
+        self::assertSame(8, $list->scrollOffset(Rect::fromSize(20, 5)));
+    }
+
+    #[Test]
     public function aListScrollsBackBeforeTheCursorReachesTheFirstRowInView(): void
     {
         $list = ListView::fromStrings(self::labels(20))->withScrollPadding(2)->withScrollOffset(10)->withCursor(11);

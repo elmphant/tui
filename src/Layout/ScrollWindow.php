@@ -33,6 +33,8 @@ final class ScrollWindow
      */
     public static function paddingThatFits(int $padding, Closure $spanHeight, int $viewportHeight): int
     {
+        $padding = min($padding, max(0, $viewportHeight - 1));
+
         while ($padding > 0 && $spanHeight($padding) > $viewportHeight) {
             --$padding;
         }
