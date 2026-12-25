@@ -78,8 +78,8 @@ final readonly class TextArea implements Focusable, HoldsAValue, KeybindingsAwar
             Actions::NEW_LINE => ['enter'],
             Actions::DELETE_CHAR_BACKWARD => ['backspace'],
             Actions::DELETE_CHAR_FORWARD => ['delete'],
-            Actions::DELETE_WORD_BACKWARD => ['ctrl+backspace'],
-            Actions::DELETE_WORD_FORWARD => ['ctrl+delete'],
+            Actions::DELETE_WORD_BACKWARD => ['ctrl+backspace', 'ctrl+w', 'alt+backspace'],
+            Actions::DELETE_WORD_FORWARD => ['ctrl+delete', 'alt+d'],
         ]);
     }
 

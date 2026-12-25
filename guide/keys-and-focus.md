@@ -40,8 +40,8 @@ shortcuts.
 So give app-wide commands a Ctrl chord (`ctrl+n`, not `n`). Keys `actions()`
 declares are checked before the field's, so a chord you declare is taken from
 the field. A
-`TextInput` already uses `ctrl+u` (clear), `ctrl+backspace`/`ctrl+delete`
-(delete a word) and `ctrl+left`/`ctrl+right` or `alt+b`/`alt+f` (move by a word).
+`TextInput` already uses `ctrl+u` (clear), `ctrl+backspace`, `ctrl+w` or
+`alt+backspace` and `ctrl+delete` or `alt+d` (delete a word) and `ctrl+left`/`ctrl+right` or `alt+b`/`alt+f` (move by a word).
 
 ## Key sequences
 

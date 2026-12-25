@@ -69,9 +69,9 @@ final readonly class TextInput implements BindsForTheMoment, Committing, Focusab
             Actions::LINE_END => ['end'],
             Actions::DELETE_CHAR_BACKWARD => ['backspace'],
             Actions::DELETE_CHAR_FORWARD => ['delete'],
-            Actions::DELETE_WORD_BACKWARD => ['ctrl+backspace'],
+            Actions::DELETE_WORD_BACKWARD => ['ctrl+backspace', 'ctrl+w', 'alt+backspace'],
             Actions::CLEAR_LINE => ['ctrl+u'],
-            Actions::DELETE_WORD_FORWARD => ['ctrl+delete'],
+            Actions::DELETE_WORD_FORWARD => ['ctrl+delete', 'alt+d'],
         ]);
     }
 
