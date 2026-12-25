@@ -82,6 +82,7 @@ final class SpanRenderer
             $block instanceof FencedCode, $block instanceof IndentedCode => self::codeLines($block->getLiteral()),
             $block instanceof BlockQuote => self::quoteLines($block),
             $block instanceof ThematicBreak => [new Line([Span::token('───', StyleToken::Dim)])],
+            $block instanceof HtmlBlock && preg_match('/^<!--(?:(?!-->).)*-->$/s', trim($block->getLiteral())) === 1 => [],
             $block instanceof HtmlBlock => array_map(
                 static fn (string $line): Line => new Line([Span::token($line, StyleToken::Dim)]),
                 explode("\n", rtrim($block->getLiteral(), "\n")),

@@ -232,6 +232,29 @@ final class SpanRendererTest extends TestCase
     }
 
     #[Test]
+    public function anHtmlCommentOnLinesOfItsOwnIsLeftOut(): void
+    {
+        $lines = SpanRenderer::fromMarkdown("Before\n\n<!-- a note\nfor the author -->\n\nAfter");
+
+        self::assertEquals(
+            [
+                new Line([Span::raw('Before')]),
+                new Line([]),
+                new Line([Span::raw('After')]),
+            ],
+            $lines,
+        );
+    }
+
+    #[Test]
+    public function textBetweenTwoHtmlCommentsOnOneLineIsStillShown(): void
+    {
+        $lines = SpanRenderer::fromMarkdown('<!-- one --> kept <!-- two -->');
+
+        self::assertEquals([new Line([Span::token('<!-- one --> kept <!-- two -->', StyleToken::Dim)])], $lines);
+    }
+
+    #[Test]
     public function rawHtmlLeftOpenAtTheEndEndsOnItsLastLine(): void
     {
         $lines = SpanRenderer::fromMarkdown("<script>\nx\n\n");
