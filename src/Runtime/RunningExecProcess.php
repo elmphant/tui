@@ -42,9 +42,7 @@ final class RunningExecProcess implements RunningProcess
 
         try {
             $this->stopIfTimedOut();
-            $this->collectOutput();
-            $this->process->clearOutput();
-            $this->process->clearErrorOutput();
+            $this->collectAndClearOutput();
 
             if ($this->overLimit()) {
                 return $this->limitExceeded();
@@ -74,6 +72,15 @@ final class RunningExecProcess implements RunningProcess
             $this->process->getExitCode(),
             $this->effectId,
         ))];
+    }
+
+    private function collectAndClearOutput(): void
+    {
+        // Either read buffers both pipes, so each output is cleared before the other is read.
+        $this->stdout .= $this->process->getIncrementalOutput();
+        $this->process->clearOutput();
+        $this->stderr .= $this->process->getIncrementalErrorOutput();
+        $this->process->clearErrorOutput();
     }
 
     private function collectOutput(): void

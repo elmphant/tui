@@ -239,6 +239,16 @@ final class RunningExecProcessTest extends TestCase
     }
 
     #[Test]
+    public function outputThatArrivesWhileTheErrorOutputIsReadReachesTheResult(): void
+    {
+        $messages = (new RunningExecProcess(new ProcessWhoseOutputArrivesWhileItsErrorOutputIsRead(), null))->pump();
+
+        self::assertCount(1, $messages);
+        self::assertInstanceOf(ProcessResultMsg::class, $messages[0]);
+        self::assertSame("done\n", $messages[0]->stdout);
+    }
+
+    #[Test]
     public function aChildOutlivingItsTimeoutEndsWithATimeoutError(): void
     {
         $process = new Process(['sleep', '5']);
@@ -293,5 +303,61 @@ final class RunningExecProcessTest extends TestCase
         $running->stop();
 
         self::assertFalse($running->isRunning());
+    }
+}
+
+/**
+ * Symfony reads both pipes whenever either output is asked for, so a read of the error output can buffer standard output.
+ */
+final class ProcessWhoseOutputArrivesWhileItsErrorOutputIsRead extends Process
+{
+    private string $buffered = '';
+    private int $offset = 0;
+    private bool $arrived = false;
+
+    public function __construct()
+    {
+        parent::__construct(['true']);
+    }
+
+    public function getIncrementalOutput(): string
+    {
+        $latest = substr($this->buffered, $this->offset);
+        $this->offset = strlen($this->buffered);
+
+        return $latest;
+    }
+
+    public function getIncrementalErrorOutput(): string
+    {
+        if (!$this->arrived) {
+            $this->buffered .= "done\n";
+            $this->arrived = true;
+        }
+
+        return '';
+    }
+
+    public function clearOutput(): static
+    {
+        $this->buffered = '';
+        $this->offset = 0;
+
+        return $this;
+    }
+
+    public function clearErrorOutput(): static
+    {
+        return $this;
+    }
+
+    public function isRunning(): bool
+    {
+        return false;
+    }
+
+    public function getExitCode(): ?int
+    {
+        return 0;
     }
 }
