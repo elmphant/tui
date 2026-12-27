@@ -109,12 +109,17 @@ jobs:
           extensions: mbstring, pcntl, posix
           coverage: xdebug
       - uses: ramsey/composer-install@v3
+      # The whole of src takes longer than a hosted runner lasts, so it runs in mutation.yml on a schedule.
       - name: Changed lines only
-        if: github.event_name == 'pull_request'
-        run: composer mutation:diff
-      - name: Full profile
-        if: github.event_name != 'pull_request'
-        run: composer mutation
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=origin/main
+          if [ "$EVENT" != pull_request ]; then
+            base=$(git rev-parse --verify --quiet "${BEFORE}^{commit}" || git rev-parse HEAD~1)
+          fi
+          MUTATION_BASE="$base" composer mutation:diff
       - name: Escaped mutants
         if: failure()
         uses: actions/upload-artifact@v4
