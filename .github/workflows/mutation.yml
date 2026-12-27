@@ -22,10 +22,21 @@ jobs:
           coverage: xdebug
       - uses: ramsey/composer-install@v3
       # One thread per core starves the runner until GitHub loses it.
+      # The runner was still lost after about an hour, so the loop shows what ran out.
       - name: Full profile
         env:
           MUTATION_THREADS: 2
-        run: composer mutation
+        run: |
+          (while true; do
+            echo "::group::runner $(date -u +%H:%M:%S)"
+            free -m | sed -n 2,3p
+            df -h / | tail -1
+            echo "processes: $(ps -e --no-headers | wc -l)"
+            ps -eo rss,etimes,comm --sort=-rss | head -6
+            echo "::endgroup::"
+            sleep 60
+          done) &
+          composer mutation
       - name: Escaped mutants
         if: failure()
         uses: actions/upload-artifact@v4
