@@ -35,6 +35,8 @@ final class RunningFork
 
     /**
      * Null when no socket pair or process could be made; the work then runs in the program itself.
+     *
+     * @infection-ignore-all a child taken for the parent holds pid 0, and killing pid 0 kills the whole process group
      */
     public static function start(ForkCmd $command): ?self
     {
