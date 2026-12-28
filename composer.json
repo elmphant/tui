@@ -78,7 +78,7 @@
         "deptrac": "./vendor/bin/deptrac analyse --no-progress",
         "mutation": [
             "@mutation:coverage",
-            "XDEBUG_MODE=off ./vendor/bin/infection --coverage=.infection/coverage --with-uncovered --only-covering-test-cases --threads=${MUTATION_THREADS:-$(nproc)} ${MUTATION_FILTER:+--filter=$MUTATION_FILTER}"
+            "XDEBUG_MODE=off ./vendor/bin/infection --coverage=.infection/coverage --with-uncovered --only-covering-test-cases --threads=${MUTATION_THREADS:-$(nproc)} ${MUTATION_FILTER:+--filter=$MUTATION_FILTER} --ignore-msi-with-no-mutations"
         ],
         "mutation:coverage": [
             "XDEBUG_MODE=coverage ./vendor/bin/phpunit --no-output --coverage-xml=.infection/coverage/coverage-xml",
@@ -86,7 +86,7 @@
         ],
         "mutation:diff": [
             "@mutation:coverage",
-            "XDEBUG_MODE=off ./vendor/bin/infection --coverage=.infection/coverage --with-uncovered --only-covering-test-cases --threads=$(nproc) --git-diff-lines --git-diff-base=${MUTATION_BASE:-origin/main} --logger-github"
+            "XDEBUG_MODE=off ./vendor/bin/infection --coverage=.infection/coverage --with-uncovered --only-covering-test-cases --threads=$(nproc) --git-diff-lines --git-diff-base=${MUTATION_BASE:-origin/main} --ignore-msi-with-no-mutations --logger-github"
         ],
         "mutation:dropdown": [
             "@mutation:coverage",
