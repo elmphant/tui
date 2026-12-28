@@ -4,9 +4,13 @@ on:
   schedule:
     - cron: '17 2 * * *'
   workflow_dispatch:
+    inputs:
+      filter:
+        description: Source files to mutate, comma separated. Empty means all of src.
+        default: ''
 
 concurrency:
-  group: ${{ github.workflow }}
+  group: ${{ github.workflow }}-${{ inputs.filter }}
   cancel-in-progress: true
 
 jobs:
@@ -26,6 +30,7 @@ jobs:
       - name: Full profile
         env:
           MUTATION_THREADS: 2
+          MUTATION_FILTER: ${{ inputs.filter }}
         run: |
           (while true; do
             echo "::group::runner $(date -u +%H:%M:%S)"

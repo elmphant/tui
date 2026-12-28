@@ -78,7 +78,7 @@
         "deptrac": "./vendor/bin/deptrac analyse --no-progress",
         "mutation": [
             "@mutation:coverage",
-            "XDEBUG_MODE=off ./vendor/bin/infection --coverage=.infection/coverage --with-uncovered --only-covering-test-cases --threads=${MUTATION_THREADS:-$(nproc)}"
+            "XDEBUG_MODE=off ./vendor/bin/infection --coverage=.infection/coverage --with-uncovered --only-covering-test-cases --threads=${MUTATION_THREADS:-$(nproc)} ${MUTATION_FILTER:+--filter=$MUTATION_FILTER}"
         ],
         "mutation:coverage": [
             "XDEBUG_MODE=coverage ./vendor/bin/phpunit --no-output --coverage-xml=.infection/coverage/coverage-xml",
