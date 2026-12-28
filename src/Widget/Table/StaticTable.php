@@ -448,6 +448,10 @@ final readonly class StaticTable implements Widget, MeasureHeight
      */
     private static function capped(array $floors, int $width): array
     {
+        if ($floors === []) {
+            return [];
+        }
+
         $share = max(self::MIN_COLUMN, intdiv($width, count($floors)));
 
         return array_map(static fn (int $floor): int => min($floor, $share), $floors);

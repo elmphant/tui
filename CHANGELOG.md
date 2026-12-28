@@ -23,6 +23,7 @@ Until 1.0, a minor version may break the API. Each break is listed here.
 
 ### Fixed
 
+- `StaticTable::drawnWidth(0)` answers 0 for a table without columns, where it threw a division by zero.
 - A `Paragraph` or other content-sized child inside a `Container` keeps its rows in a column, where it got none.
 - A `RadioRow` or `CheckboxRow` whose options wrap gets the rows they need in a column, where it was cut to one row.
 - The footer and the key help name a `withAction()` key by its label inside a mount too, where they showed the action name.

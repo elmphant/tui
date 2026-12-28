@@ -37,6 +37,12 @@ final class StaticTableInANarrowAreaTest extends TestCase
         self::assertSame('', trim($screen->plainText()));
     }
 
+    #[Test]
+    public function anEmptyTableDrawsNoColumnsWhereItHasNoWidth(): void
+    {
+        self::assertSame(0, StaticTable::new([], [])->drawnWidth(0));
+    }
+
     private static function screenOf(StaticTable $table, Rect $area, ?int $width = null): ScreenBuffer
     {
         $frame = new Frame($width ?? $area->width, $area->height);
